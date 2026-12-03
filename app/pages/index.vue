@@ -26,7 +26,7 @@ const { data: featured, status } = await useAsyncData(
         <p class="mt-3 text-lg text-indigo-200">Discover, collect and share the books you love.</p>
         <div class="mt-6 flex gap-3">
           <NuxtLink to="/books" class="rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-indigo-700 shadow transition hover:bg-indigo-50">Browse Books</NuxtLink>
-          <NuxtLink v-if="!isLoggedIn" to="/register" class="rounded-xl border border-white/40 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/10">Get Started</NuxtLink>
+          <NuxtLink v-if="!isLoggedIn" to="/login"class="rounded-xl border border-white/40 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/10">Get Started</NuxtLink>
         </div>
       </div>
     </div>
