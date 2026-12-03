@@ -73,11 +73,6 @@ const handleLogin = async () => {
             {{ loading ? 'Signing in…' : 'Sign In' }}
           </button>
         </form>
-
-        <p class="mt-6 text-center text-sm text-slate-500">
-          Don't have an account?
-          <NuxtLink to="/register" class="font-semibold text-indigo-600 hover:underline">Register here</NuxtLink>
-        </p>
       </div>
     </div>
   </div>
