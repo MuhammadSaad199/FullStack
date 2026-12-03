@@ -1,5 +1,6 @@
 <script setup lang="ts">
-definePageMeta({ middleware: 'guest' })
+// Sirf logged-in users naya account register kar sakte hain
+definePageMeta({ middleware: 'auth' })
 
 const { register } = useAuth()
 
@@ -8,7 +9,7 @@ const form = reactive({
   userEmail: '',
   password: '',
   confirm: '',
-  role: 'User'
+  role: ''
 })
 const error = ref('')
 const loading = ref(false)
@@ -59,6 +60,17 @@ const handleRegister = async () => {
               type="email"
               required
               placeholder="you@example.com"
+              class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm placeholder-slate-400 transition focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-100"
+            />
+          </div>
+          <div>
+            <label class="mb-1.5 block text-sm font-semibold text-slate-700">Roles</label>
+            <input
+              v-model="form.role"
+              type="text"
+              required
+              placeholder="e.g., Customer, Admin"
+
               class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm placeholder-slate-400 transition focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-100"
             />
           </div>
