@@ -1,5 +1,7 @@
 <script setup lang="ts">
-const { isLoggedIn, logout } = useAuth()
+const auth = useAuthStore()
+const { isLoggedIn } = storeToRefs(auth)
+const { logout } = auth
 
 const loggingOut = ref(false)
 const handleLogout = async () => {
@@ -41,6 +43,10 @@ const handleLogout = async () => {
         <div class="ml-2 h-5 w-px bg-slate-200" />
 
         <template v-if="isLoggedIn">
+          <NuxtLink
+            to="/register"
+            class="ml-1 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-indigo-200 transition-all hover:bg-indigo-700 hover:shadow-md hover:shadow-indigo-200"
+          >Register</NuxtLink>
           <button
             :disabled="loggingOut"
             class="ml-1 rounded-lg border border-slate-200 px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-red-600 hover:border-red-200 disabled:opacity-50"
@@ -55,10 +61,6 @@ const handleLogout = async () => {
             class="ml-1 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900"
             exact-active-class="bg-indigo-50 text-indigo-700 font-semibold"
           >Login</NuxtLink>
-          <NuxtLink
-            to="/register"
-            class="ml-1 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-indigo-200 transition-all hover:bg-indigo-700 hover:shadow-md hover:shadow-indigo-200"
-          >Register</NuxtLink>
         </template>
       </nav>
     </div>
