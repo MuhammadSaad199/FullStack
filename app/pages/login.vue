@@ -1,7 +1,7 @@
 <script setup lang="ts">
 definePageMeta({ middleware: 'guest' })
 
-const { login } = useAuth()
+const { login } = useAuthStore()
 const route = useRoute()
 
 const form = reactive({ userEmail: '', password: '' })
