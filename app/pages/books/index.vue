@@ -2,6 +2,7 @@
 definePageMeta({ middleware: 'auth' })
 
 const { getBooks } = useBooks()
+const { isAdmin } = storeToRefs(useAuthStore())
 
 // server: false -> browser se fetch (backend ka dev HTTPS cert Node SSR mein reject hota hai)
 const { data: books, status, error } = await useAsyncData('books', getBooks, { server: false })
@@ -10,11 +11,12 @@ const { data: books, status, error } = await useAsyncData('books', getBooks, { s
 <template>
   <section>
     <div class="mb-8 flex items-center justify-between">
-      <div>
+      <div class="space-y-1">
         <h1 class="text-3xl font-extrabold text-slate-900">All Books</h1>
         <p class="mt-1 text-sm text-slate-500">{{ books?.length ?? 0 }} books in collection</p>
       </div>
       <NuxtLink
+        v-if="isAdmin"
         to="/books/new"
         class="flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-indigo-200 transition hover:bg-indigo-700 hover:shadow-md"
       >
@@ -44,7 +46,7 @@ const { data: books, status, error } = await useAsyncData('books', getBooks, { s
       </div>
       <p class="font-semibold text-slate-700">No books yet</p>
       <p class="mt-1 text-sm text-slate-500">Be the first to add a book to the collection.</p>
-      <NuxtLink to="/books/new" class="mt-4 inline-block rounded-xl bg-indigo-600 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-700">Add First Book</NuxtLink>
+      <NuxtLink v-if="isAdmin" to="/books/new" class="mt-4 inline-block rounded-xl bg-indigo-600 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-700">Add First Book</NuxtLink>
     </div>
 
     <BookList v-else :books="books" />
