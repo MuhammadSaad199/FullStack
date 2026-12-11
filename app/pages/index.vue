@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { isLoggedIn } = useAuth()
+const { isLoggedIn } = storeToRefs(useAuthStore())
 const { getBooks } = useBooks()
 
 // Backend /api/book ke liye token chahiye, isliye sirf login hone par fetch
