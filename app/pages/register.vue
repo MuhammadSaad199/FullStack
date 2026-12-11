@@ -2,7 +2,7 @@
 // Sirf logged-in users naya account register kar sakte hain
 definePageMeta({ middleware: 'auth' })
 
-const { register } = useAuth()
+const { register } = useAuthStore()
 
 const form = reactive({
   username: '',
