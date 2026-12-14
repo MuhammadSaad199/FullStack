@@ -1,8 +1,8 @@
 <template>
-  <div class="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/30 to-indigo-50/40 font-sans text-slate-900">
+  <div class="min-h-screen">
     <NuxtRouteAnnouncer />
     <AppHeader />
-    <main class="mx-auto max-w-6xl px-4 py-8">
+    <main class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
       <NuxtPage />
     </main>
   </div>
